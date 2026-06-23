@@ -1,5 +1,8 @@
 import type {Metadata} from 'next';
 import './globals.css';
+import { SidebarProvider } from '@/components/ui/sidebar';
+import { AppSidebar } from '@/components/navigation/app-sidebar';
+import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
   title: 'Super Coluna - Sua Jornada de Recuperação',
@@ -19,7 +22,15 @@ export default function RootLayout({
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet" />
       </head>
       <body className="font-body antialiased bg-background text-foreground">
-        {children}
+        <SidebarProvider defaultOpen={false}>
+          <div className="flex min-h-screen w-full">
+            <AppSidebar />
+            <div className="flex-1 w-full">
+              {children}
+            </div>
+          </div>
+        </SidebarProvider>
+        <Toaster />
       </body>
     </html>
   );
