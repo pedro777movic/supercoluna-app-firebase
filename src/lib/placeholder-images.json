@@ -1,3 +1,22 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-bg",
+      "description": "Background for hero section showing a peaceful recovery environment",
+      "imageUrl": "https://picsum.photos/seed/42/800/400",
+      "imageHint": "serene recovery"
+    },
+    {
+      "id": "exercise-stretch",
+      "description": "Demonstration of a gentle spinal stretch",
+      "imageUrl": "https://picsum.photos/seed/12/600/400",
+      "imageHint": "spinal stretch"
+    },
+    {
+      "id": "achievement-medal",
+      "description": "Visual representation of a health achievement medal",
+      "imageUrl": "https://picsum.photos/seed/99/300/300",
+      "imageHint": "gold medal"
+    }
+  ]
 }
