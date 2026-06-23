@@ -1,22 +1,22 @@
 import { DayPlan } from './types';
 
-// 15 vídeos únicos para os 5 dias originais
+// 15 vídeos para o ciclo de 5 dias (3 exercícios por dia)
 const EXERCISE_VIDEOS = [
-  'https://www.youtube.com/embed/dQw4w9WgXcQ', // Dia 1 - Ex 1
-  'https://www.youtube.com/embed/dQw4w9WgXcQ', // Dia 1 - Ex 2
-  'https://www.youtube.com/embed/dQw4w9WgXcQ', // Dia 1 - Ex 3
-  'https://www.youtube.com/embed/dQw4w9WgXcQ', // Dia 2 - Ex 1
-  'https://www.youtube.com/embed/dQw4w9WgXcQ', // Dia 2 - Ex 2
-  'https://www.youtube.com/embed/dQw4w9WgXcQ', // Dia 2 - Ex 3
-  'https://www.youtube.com/embed/dQw4w9WgXcQ', // Dia 3 - Ex 1
-  'https://www.youtube.com/embed/dQw4w9WgXcQ', // Dia 3 - Ex 2
-  'https://www.youtube.com/embed/dQw4w9WgXcQ', // Dia 3 - Ex 3
-  'https://www.youtube.com/embed/dQw4w9WgXcQ', // Dia 4 - Ex 1
-  'https://www.youtube.com/embed/dQw4w9WgXcQ', // Dia 4 - Ex 2
-  'https://www.youtube.com/embed/dQw4w9WgXcQ', // Dia 4 - Ex 3
-  'https://www.youtube.com/embed/dQw4w9WgXcQ', // Dia 5 - Ex 1
-  'https://www.youtube.com/embed/dQw4w9WgXcQ', // Dia 5 - Ex 2
-  'https://www.youtube.com/embed/dQw4w9WgXcQ', // Dia 5 - Ex 3
+  'https://www.youtube.com/embed/ZLGFXLunQc0', // Dia 1 - Ex 1
+  'https://www.youtube.com/embed/cIjmg-4MnWo', // Dia 1 - Ex 2
+  'https://www.youtube.com/embed/kiEmbhvv7Fo', // Dia 1 - Ex 3
+  'https://www.youtube.com/embed/kPaLYolpN7w', // Dia 2 - Ex 1
+  'https://www.youtube.com/embed/dQw4w9WgXcQ', // Dia 2 - Ex 2 (Placeholder)
+  'https://www.youtube.com/embed/dQw4w9WgXcQ', // Dia 2 - Ex 3 (Placeholder)
+  'https://www.youtube.com/embed/dQw4w9WgXcQ', // Dia 3 - Ex 1 (Placeholder)
+  'https://www.youtube.com/embed/dQw4w9WgXcQ', // Dia 3 - Ex 2 (Placeholder)
+  'https://www.youtube.com/embed/dQw4w9WgXcQ', // Dia 3 - Ex 3 (Placeholder)
+  'https://www.youtube.com/embed/dQw4w9WgXcQ', // Dia 4 - Ex 1 (Placeholder)
+  'https://www.youtube.com/embed/dQw4w9WgXcQ', // Dia 4 - Ex 2 (Placeholder)
+  'https://www.youtube.com/embed/dQw4w9WgXcQ', // Dia 4 - Ex 3 (Placeholder)
+  'https://www.youtube.com/embed/dQw4w9WgXcQ', // Dia 5 - Ex 1 (Placeholder)
+  'https://www.youtube.com/embed/dQw4w9WgXcQ', // Dia 5 - Ex 2 (Placeholder)
+  'https://www.youtube.com/embed/dQw4w9WgXcQ', // Dia 5 - Ex 3 (Placeholder)
 ];
 
 const MOTIVATIONAL_MESSAGES = [
@@ -29,7 +29,27 @@ const MOTIVATIONAL_MESSAGES = [
   "Hoje é um ótimo dia para se sentir melhor.",
   "Respeite o tempo do seu corpo.",
   "A mobilidade é a sua liberdade.",
-  "Fortalecer a base é proteger o seu centro."
+  "Fortalecer a base é proteger o seu centro.",
+  "Sua jornada de 30 dias é um ato de amor próprio.",
+  "Cada exercício concluído é uma vitória para sua saúde.",
+  "A dor não define você, seu movimento sim.",
+  "Sinta a liberdade de uma coluna saudável.",
+  "A disciplina hoje é o alívio de amanhã.",
+  "Você está construindo uma versão mais forte de si mesmo.",
+  "Mantenha o foco, sua coluna agradece.",
+  "O progresso é silencioso, mas transformador.",
+  "Sua postura reflete sua confiança.",
+  "Respire fundo e sinta o alívio em cada vértebra.",
+  "Não pare agora, você está evoluindo.",
+  "A constância vence o cansaço.",
+  "Cuide da sua estrutura para sustentar seus sonhos.",
+  "Um corpo em movimento permanece saudável.",
+  "Sua dedicação é inspiradora.",
+  "A qualidade do seu sono começa no seu movimento diário.",
+  "Sinta a leveza de se movimentar sem medo.",
+  "Você é capaz de superar qualquer desconforto.",
+  "Faltam poucos dias para consolidar seu novo hábito.",
+  "Parabéns por chegar até aqui, você é um campeão!"
 ];
 
 const EDUCATIONAL_VIDEOS = [
@@ -39,33 +59,33 @@ const EDUCATIONAL_VIDEOS = [
 ];
 
 const generateExercisesForDay = (day: number) => {
-  // A cada 5 dias, o ciclo reinicia (Dias 1-5, 6-10, etc.)
+  // Ciclo de 5 dias: Dias 1-5, 6-10, 11-15, etc.
   const cycleDay = ((day - 1) % 5) + 1;
   const startIndex = (cycleDay - 1) * 3;
 
   const titles = [
-    ['Respiração Diafragmática', 'Mobilidade de Quadril', 'Gato-Camelo'],
-    ['Ativação do Core', 'Ponte Glútea', 'Pássaro-Cão'],
-    ['Alongamento Cervical', 'Rotação de Tronco', 'Postura do Cavaleiro'],
-    ['Liberação Miofascial', 'Fortalecimento Eretores', 'Equilíbrio Unipodal'],
-    ['Mobilidade Torácica', 'Agachamento Seguro', 'Caminhada Consciente']
+    ['Descompressão Lombar', 'Mobilidade Pélvica', 'Respiração Diafragmática'],
+    ['Ativação de Transverso', 'Ponte Glútea', 'Mobilidade de Quadril'],
+    ['Alongamento de Isquiotibiais', 'Gato-Camelo', 'Rotação Torácica'],
+    ['Fortalecimento de Paravertebrais', 'Estabilização de Core', 'Pássaro-Cão'],
+    ['Agachamento Funcional', 'Postura do Cavaleiro', 'Integração Postural']
   ];
 
   const descriptions = [
-    ['Foque na expansão lateral das costelas.', 'Solte a articulação para reduzir sobrecarga.', 'Movimente vértebra por vértebra suavemente.'],
-    ['Pressione o umbigo em direção à coluna.', 'Fortaleça a base que sustenta sua lombar.', 'Mantenha o equilíbrio e a coluna neutra.'],
-    ['Relaxe a tensão acumulada nos ombros.', 'Ganhe amplitude de movimento com segurança.', 'Alongue os flexores do quadril.'],
-    ['Use uma bolinha para soltar pontos de tensão.', 'Sustente o tronco com a força da coluna.', 'Estabilize seu centro de gravidade.'],
-    ['Melhore a postura da parte superior.', 'Aprenda a sentar e levantar sem dor.', 'Integre o movimento ao seu dia a dia.']
+    ['Alivie a pressão nos discos intervertebrais.', 'Solte a pelve para liberar a tensão lombar.', 'Use o diafragma para estabilizar o tronco.'],
+    ['Acione a musculatura profunda de proteção.', 'Fortaleça os glúteos para suporte da coluna.', 'Aumente a amplitude sem forçar as costas.'],
+    ['Reduza a tensão posterior que puxa a lombar.', 'Movimente as vértebras com fluidez e suavidade.', 'Melhore a mobilidade da coluna média.'],
+    ['Dê sustentação à sua estrutura óssea.', 'Mantenha o centro do corpo firme e seguro.', 'Trabalhe o equilíbrio e a força cruzada.'],
+    ['Aprenda a sentar e levantar com proteção.', 'Alongue os flexores do quadril encurtados.', 'Aplique o que aprendeu em pé com segurança.']
   ];
 
   const currentTitles = titles[cycleDay - 1];
   const currentDescs = descriptions[cycleDay - 1];
 
   return [
-    { id: `d${day}-e1`, title: currentTitles[0], description: currentDescs[0], videoUrl: EXERCISE_VIDEOS[startIndex], completed: false, duration: '3 min', intensity: 'Leve' as const },
-    { id: `d${day}-e2`, title: currentTitles[1], description: currentDescs[1], videoUrl: EXERCISE_VIDEOS[startIndex + 1], completed: false, duration: '5 min', intensity: 'Leve' as const },
-    { id: `d${day}-e3`, title: currentTitles[2], description: currentDescs[2], videoUrl: EXERCISE_VIDEOS[startIndex + 2], completed: false, duration: '4 min', intensity: 'Leve' as const },
+    { id: `d${day}-e1`, title: currentTitles[0], description: currentDescs[0], videoUrl: EXERCISE_VIDEOS[startIndex], completed: false, duration: '2 min', intensity: 'Leve' as const },
+    { id: `d${day}-e2`, title: currentTitles[1], description: currentDescs[1], videoUrl: EXERCISE_VIDEOS[startIndex + 1], completed: false, duration: '3 min', intensity: 'Leve' as const },
+    { id: `d${day}-e3`, title: currentTitles[2], description: currentDescs[2], videoUrl: EXERCISE_VIDEOS[startIndex + 2], completed: false, duration: '2 min', intensity: 'Leve' as const },
   ];
 };
 
@@ -84,19 +104,21 @@ export const PROGRAM_DAYS: DayPlan[] = Array.from({ length: 30 }, (_, i) => {
 });
 
 export const BONUS_ROUTINES = [
-  { id: 'b1', title: 'Alongamentos para Escritório', description: 'Série rápida para fazer sentado durante o trabalho.', videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ' },
-  { id: 'b2', title: 'Alongamentos para Motoristas', description: 'Foco na descompressão lombar para longas viagens.', videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ' },
-  { id: 'b3', title: 'Alongamentos para Quem Trabalha Sentado', description: 'Compensação postural para evitar o encurtamento.', videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ' },
-  { id: 'b4', title: 'Rotina Matinal', description: '5 minutos para despertar o corpo sem travamentos.', videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ' },
-  { id: 'b5', title: 'Rotina Noturna', description: 'Prepare sua coluna para um sono reparador.', videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ' },
+  { id: 'b1', title: 'Alongamentos para Escritório', description: 'Série rápida para fazer sentado durante o trabalho para aliviar a compressão.', videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ' },
+  { id: 'b2', title: 'Alongamentos para Motoristas', description: 'Foco na descompressão lombar para quem passa horas dirigindo.', videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ' },
+  { id: 'b3', title: 'Home Office Saudável', description: 'Compensação postural para evitar dores causadas pela má postura ao sentar.', videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ' },
+  { id: 'b4', title: 'Rotina Matinal de Alívio', description: '5 minutos para despertar o corpo sem travamentos matinais.', videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ' },
+  { id: 'b5', title: 'Rotina Noturna de Relaxamento', description: 'Prepare sua coluna e mente para um sono reparador e sem dor.', videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ' },
 ];
 
 export const EDUCATIONAL_CONTENT = EDUCATIONAL_VIDEOS;
+
 export const CHECKIN_FEEDBACK = {
-  'Muito melhor': "Excelente. Seu corpo está respondendo de forma magnífica!",
-  'Melhor': "Ótimo progresso. Continue seguindo o plano.",
-  'Igual': "Persistência é fundamental. O corpo precisa de repetição.",
-  'Pior': "Observe seus movimentos e mantenha o conforto.",
-  'Muito pior': "Reduza a intensidade e procure orientação se necessário.",
+  'Muito melhor': "Excelente. Seu corpo está respondendo de forma magnífica ao programa!",
+  'Melhor': "Ótimo progresso. Continue seguindo o plano com consistência.",
+  'Igual': "Persistência é fundamental. O corpo precisa de repetição para mudar.",
+  'Pior': "Respeite seus limites hoje. Mantenha os movimentos leves e confortáveis.",
+  'Muito pior': "Reduza a intensidade, foque na respiração e procure orientação se necessário.",
 };
+
 export const MOTIVATIONAL_QUOTES = MOTIVATIONAL_MESSAGES;
