@@ -5,7 +5,7 @@ import { BottomNav } from '@/components/navigation/bottom-nav';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { Card, CardContent } from '@/components/ui/card';
-import { ChevronRight, PlayCircle, Trophy, Activity } from 'lucide-react';
+import { ChevronRight, PlayCircle, Trophy, Activity, Calendar } from 'lucide-react';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 
