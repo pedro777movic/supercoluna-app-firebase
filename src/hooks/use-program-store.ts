@@ -1,10 +1,12 @@
+
 "use client"
 
 import { useState, useEffect } from 'react';
 import { UserProfile, Assessment, CheckIn, DayPlan, CheckInStatus } from '@/lib/types';
 import { PROGRAM_DAYS, CHECKIN_FEEDBACK, MOTIVATIONAL_QUOTES } from '@/lib/program-data';
 
-const STORAGE_KEY = 'super_coluna_state_v2';
+const STORAGE_KEY = 'super_coluna_state_v3';
+const AUTH_KEY = 'super_coluna_auth';
 
 const DEFAULT_PROFILE: UserProfile = {
   name: 'Usuário',
@@ -22,10 +24,13 @@ export function useProgramStore() {
   const [profile, setProfile] = useState<UserProfile>(DEFAULT_PROFILE);
   const [days, setDays] = useState<DayPlan[]>(PROGRAM_DAYS);
   const [isLoaded, setIsLoaded] = useState(false);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [currentQuote, setCurrentQuote] = useState('');
 
   useEffect(() => {
     const saved = localStorage.getItem(STORAGE_KEY);
+    const auth = localStorage.getItem(AUTH_KEY);
+    
     if (saved) {
       try {
         const parsed = JSON.parse(saved);
@@ -35,6 +40,11 @@ export function useProgramStore() {
         console.error("Failed to load state", e);
       }
     }
+    
+    if (auth === 'true') {
+      setIsAuthenticated(true);
+    }
+    
     setIsLoaded(true);
     setCurrentQuote(MOTIVATIONAL_QUOTES[Math.floor(Math.random() * MOTIVATIONAL_QUOTES.length)]);
   }, []);
@@ -44,6 +54,20 @@ export function useProgramStore() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify({ profile, days }));
     }
   }, [profile, days, isLoaded]);
+
+  const login = (email: string, pass: string): boolean => {
+    if (email === 'super@coluna.com' && pass === 'SUPERCOLUNA1') {
+      setIsAuthenticated(true);
+      localStorage.setItem(AUTH_KEY, 'true');
+      return true;
+    }
+    return false;
+  };
+
+  const logout = () => {
+    setIsAuthenticated(false);
+    localStorage.removeItem(AUTH_KEY);
+  };
 
   const updateAssessment = (assessment: Assessment) => {
     const now = new Date().toISOString();
@@ -91,7 +115,6 @@ export function useProgramStore() {
 
       const justCompletedEx = !wasCompleted;
       
-      // Check if all exercises in day are done
       const allDone = day.exercises.every(e => e.completed);
       const dayBecameCompleted = allDone && !day.completed;
       
@@ -117,6 +140,9 @@ export function useProgramStore() {
     profile,
     days,
     isLoaded,
+    isAuthenticated,
+    login,
+    logout,
     updateAssessment,
     addCheckIn,
     toggleExercise,
