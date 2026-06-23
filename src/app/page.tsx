@@ -4,13 +4,22 @@ import { useProgramStore } from '@/hooks/use-program-store';
 import { BottomNav } from '@/components/navigation/bottom-nav';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
-import { Card, CardContent } from '@/components/ui/card';
-import { PlayCircle, Trophy, Activity, Calendar, Sparkles, AlertCircle } from 'lucide-react';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { PlayCircle, Trophy, Activity, Calendar, Sparkles, AlertCircle, ChevronRight, BookOpen } from 'lucide-react';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { CheckInStatus } from '@/lib/types';
 import { useToast } from '@/hooks/use-toast';
+import { EDUCATIONAL_CONTENT } from '@/lib/program-data';
+
+// Componente de Ícone de Vértebra Minimalista (SVG)
+const VertebraIcon = ({ className }: { className?: string }) => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <path d="M7 10h10M7 14h10M9 6v12M15 6v12" />
+    <rect x="5" y="4" width="14" height="16" rx="2" />
+  </svg>
+);
 
 export default function Home() {
   const { profile, days, progressPercentage, isLoaded, currentQuote, addCheckIn } = useProgramStore();
@@ -29,6 +38,7 @@ export default function Home() {
 
   const currentDayNum = profile.completedDays.length + 1;
   const currentDay = days.find(d => d.day === currentDayNum) || days[days.length - 1];
+  const remainingDays = 30 - profile.completedDays.length;
 
   const handleCheckIn = (status: CheckInStatus) => {
     const feedback = addCheckIn(status);
@@ -40,86 +50,127 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen pb-24">
-      <header className="bg-primary text-white p-6 pb-20 rounded-b-[2rem] shadow-lg">
+    <div className="min-h-screen pb-24 bg-background relative overflow-hidden">
+      {/* Elemento anatômico decorativo de fundo */}
+      <div className="absolute top-40 -right-20 opacity-[0.03] pointer-events-none rotate-12">
+        <VertebraIcon className="w-64 h-64" />
+      </div>
+
+      <header className="bg-primary text-white p-6 pb-20 rounded-b-[2.5rem] shadow-lg relative">
         <div className="max-w-md mx-auto flex justify-between items-start">
           <div>
-            <h1 className="text-sm font-bold opacity-80 uppercase tracking-widest font-headline">SUPER COLUNA</h1>
+            <h1 className="text-[10px] font-bold opacity-70 uppercase tracking-[0.2em] font-headline">SUPER COLUNA</h1>
             <p className="text-2xl font-bold mt-1">{greeting}, {profile.name}!</p>
-            <p className="text-primary-foreground/80 text-sm">Sua jornada de recuperação continua.</p>
+            <p className="text-primary-foreground/70 text-xs">Faltam {remainingDays} dias para seu novo hábito.</p>
           </div>
-          <div className="bg-white/20 p-2 rounded-full backdrop-blur-sm">
-            <Activity className="w-6 h-6" />
+          <div className="bg-white/10 p-2.5 rounded-2xl backdrop-blur-md border border-white/20">
+            <Activity className="w-5 h-5" />
           </div>
         </div>
       </header>
 
-      <main className="max-w-md mx-auto px-6 -mt-12 space-y-6">
-        <Card className="shadow-xl border-none">
+      <main className="max-w-md mx-auto px-6 -mt-12 space-y-8 relative z-10">
+        <Card className="shadow-2xl border-none bg-white/95 backdrop-blur-sm">
           <CardContent className="p-6">
             <div className="flex justify-between items-end mb-4">
               <div>
-                <h2 className="text-sm font-medium text-muted-foreground">DIA ATUAL</h2>
-                <p className="text-3xl font-bold text-primary">{currentDayNum} <span className="text-lg font-normal text-muted-foreground">de 30</span></p>
+                <h2 className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">PROGRESSO ATUAL</h2>
+                <div className="flex items-baseline gap-1 mt-1">
+                  <span className="text-3xl font-black text-primary">{currentDayNum}</span>
+                  <span className="text-sm font-medium text-muted-foreground">/ 30 dias</span>
+                </div>
               </div>
               <div className="text-right">
-                <p className="text-xs font-bold text-accent">{progressPercentage}% CONCLUÍDO</p>
+                <p className="text-[10px] font-black text-accent uppercase tracking-tighter">{progressPercentage}% CONCLUÍDO</p>
+                <div className="flex items-center gap-1 justify-end text-muted-foreground">
+                  <Calendar className="w-3 h-3" />
+                  <span className="text-[10px] font-bold">{profile.streak} DIAS SEGUIDOS</span>
+                </div>
               </div>
             </div>
-            <Progress value={progressPercentage} className="h-3 bg-secondary" />
+            <Progress value={progressPercentage} className="h-2 bg-secondary" />
             
-            <div className="mt-6 flex items-center justify-between p-4 bg-secondary/50 rounded-xl">
+            <div className="mt-6 flex items-center justify-between p-4 bg-primary/5 rounded-2xl border border-primary/10">
               <div className="flex items-center gap-3">
-                <div className="bg-primary/10 p-2 rounded-lg">
-                  <PlayCircle className="w-5 h-5 text-primary" />
+                <div className="bg-primary text-white p-2.5 rounded-xl shadow-lg shadow-primary/20">
+                  <PlayCircle className="w-5 h-5" />
                 </div>
                 <div>
-                  <p className="text-xs text-muted-foreground font-medium">PRÓXIMA ATIVIDADE</p>
-                  <p className="text-sm font-bold line-clamp-1">{currentDay.exercises[0].title}</p>
+                  <p className="text-[10px] text-muted-foreground font-bold uppercase tracking-wider">PRÓXIMA SESSÃO</p>
+                  <p className="text-sm font-bold text-primary truncate max-w-[120px]">{currentDay.exercises[0].title}</p>
                 </div>
               </div>
               <Link href={`/program/${currentDayNum}`}>
-                <Button size="sm" className="bg-primary hover:bg-primary/90 rounded-full font-bold">
-                  CONTINUAR
+                <Button size="sm" className="rounded-full px-6 font-bold shadow-md">
+                  COMEÇAR
                 </Button>
               </Link>
             </div>
           </CardContent>
         </Card>
 
-        <section className="bg-white p-4 rounded-2xl shadow-sm border border-primary/5">
+        <section className="bg-white/50 backdrop-blur-sm p-4 rounded-2xl border border-primary/5 shadow-sm">
            <div className="flex items-start gap-3">
-             <Sparkles className="w-5 h-5 text-accent shrink-0 mt-1" />
-             <p className="text-sm italic text-muted-foreground leading-relaxed">
+             <Sparkles className="w-4 h-4 text-accent shrink-0 mt-1" />
+             <p className="text-xs italic text-muted-foreground leading-relaxed font-medium">
                "{currentQuote}"
              </p>
            </div>
         </section>
 
-        <section>
-          <div className="flex justify-between items-center mb-4">
-            <h3 className="font-bold text-lg font-headline">Acesso Rápido</h3>
+        <section className="space-y-4">
+          <div className="flex items-center gap-2">
+            <BookOpen className="w-5 h-5 text-primary" />
+            <h3 className="font-bold text-lg font-headline">Entenda Sua Coluna</h3>
           </div>
+          <div className="space-y-3">
+            {EDUCATIONAL_CONTENT.map((video, i) => (
+              <Dialog key={i}>
+                <DialogTrigger asChild>
+                  <Card className="hover:bg-primary/5 transition-all cursor-pointer border-none shadow-sm group">
+                    <CardContent className="p-4 flex items-center justify-between">
+                      <div className="flex items-center gap-3">
+                        <div className="w-12 h-12 bg-secondary rounded-lg flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+                          <PlayCircle className="w-6 h-6" />
+                        </div>
+                        <span className="text-sm font-bold text-foreground/80">{video.title}</span>
+                      </div>
+                      <ChevronRight className="w-4 h-4 text-muted-foreground" />
+                    </CardContent>
+                  </Card>
+                </DialogTrigger>
+                <DialogContent className="max-w-md rounded-3xl p-0 overflow-hidden">
+                  <div className="aspect-video">
+                    <iframe className="w-full h-full" src={video.url} title={video.title} allowFullScreen></iframe>
+                  </div>
+                </DialogContent>
+              </Dialog>
+            ))}
+          </div>
+        </section>
+
+        <section className="space-y-4">
+          <h3 className="font-bold text-lg font-headline">Acesso Rápido</h3>
           <div className="grid grid-cols-2 gap-4">
             <Dialog open={checkInOpen} onOpenChange={setCheckInOpen}>
               <DialogTrigger asChild>
-                <Card className="hover:bg-accent/5 transition-colors cursor-pointer border-none shadow-sm">
-                  <CardContent className="p-4 flex flex-col items-center text-center gap-2">
+                <Card className="hover:bg-accent/5 transition-all cursor-pointer border-none shadow-sm">
+                  <CardContent className="p-5 flex flex-col items-center text-center gap-3">
                     <Activity className="w-8 h-8 text-accent" />
                     <span className="text-sm font-bold">Check-in</span>
                   </CardContent>
                 </Card>
               </DialogTrigger>
-              <DialogContent className="max-w-xs rounded-3xl">
+              <DialogContent className="max-w-xs rounded-[2rem] p-8">
                 <DialogHeader>
-                  <DialogTitle className="text-center font-headline">Como está sua lombar agora?</DialogTitle>
+                  <DialogTitle className="text-center font-headline text-xl">Como está sua lombar agora?</DialogTitle>
                 </DialogHeader>
-                <div className="grid gap-2 pt-4">
+                <div className="grid gap-3 pt-6">
                   {(['Muito melhor', 'Melhor', 'Igual', 'Pior', 'Muito pior'] as CheckInStatus[]).map((status) => (
                     <Button 
                       key={status} 
                       variant="outline" 
-                      className="rounded-xl font-medium justify-center"
+                      className="rounded-2xl h-12 font-bold justify-center border-2 hover:border-primary transition-all"
                       onClick={() => handleCheckIn(status)}
                     >
                       {status}
@@ -129,35 +180,16 @@ export default function Home() {
               </DialogContent>
             </Dialog>
             
-            <Link href="/bonus" className="block">
-              <Card className="hover:bg-accent/5 transition-colors cursor-pointer border-none shadow-sm">
-                <CardContent className="p-4 flex flex-col items-center text-center gap-2">
+            <Link href="/bonus">
+              <Card className="hover:bg-primary/5 transition-all cursor-pointer border-none shadow-sm h-full">
+                <CardContent className="p-5 flex flex-col items-center text-center gap-3">
                   <Trophy className="w-8 h-8 text-primary" />
-                  <span className="text-sm font-bold">Bônus</span>
+                  <span className="text-sm font-bold">Ferramentas</span>
                 </CardContent>
               </Card>
             </Link>
           </div>
         </section>
-
-        {!profile.initialAssessment && (
-          <Card className="bg-accent text-white border-none overflow-hidden relative">
-            <CardContent className="p-5 flex justify-between items-center z-10 relative">
-              <div className="space-y-1">
-                <p className="font-bold text-lg">Avaliação Inicial</p>
-                <p className="text-xs opacity-90">Personalize sua jornada e veja sua evolução.</p>
-              </div>
-              <Link href="/assessment">
-                <Button variant="secondary" size="sm" className="rounded-full font-bold px-6">
-                  Começar
-                </Button>
-              </Link>
-            </CardContent>
-            <div className="absolute top-0 right-0 p-4 opacity-10">
-              <AlertCircle className="w-24 h-24" />
-            </div>
-          </Card>
-        )}
       </main>
 
       <BottomNav />

@@ -1,156 +1,102 @@
 import { DayPlan } from './types';
 
-const VIDEOS = [
-  'https://www.youtube.com/embed/dQw4w9WgXcQ', // Placeholder 1: Respiração
-  'https://www.youtube.com/embed/dQw4w9WgXcQ', // Placeholder 2: Mobilidade Quadril
-  'https://www.youtube.com/embed/dQw4w9WgXcQ', // Placeholder 3: Ativação Core
-  'https://www.youtube.com/embed/dQw4w9WgXcQ', // Placeholder 4: Alongamento Gato-Camelo
-  'https://www.youtube.com/embed/dQw4w9WgXcQ', // Placeholder 5: Ponte Glútea
-  'https://www.youtube.com/embed/dQw4w9WgXcQ', // Placeholder 6: Pássaro-Cão
-  'https://www.youtube.com/embed/dQw4w9WgXcQ', // Placeholder 7: Rotação de Tronco
-  'https://www.youtube.com/embed/dQw4w9WgXcQ', // Placeholder 8: Liberação Miofascial
-  'https://www.youtube.com/embed/dQw4w9WgXcQ', // Placeholder 9: Fortalecimento Eretores
-  'https://www.youtube.com/embed/dQw4w9WgXcQ', // Placeholder 10: Postura Ativa
+// 15 vídeos únicos para os 5 dias originais
+const EXERCISE_VIDEOS = [
+  'https://www.youtube.com/embed/dQw4w9WgXcQ', // Dia 1 - Ex 1
+  'https://www.youtube.com/embed/dQw4w9WgXcQ', // Dia 1 - Ex 2
+  'https://www.youtube.com/embed/dQw4w9WgXcQ', // Dia 1 - Ex 3
+  'https://www.youtube.com/embed/dQw4w9WgXcQ', // Dia 2 - Ex 1
+  'https://www.youtube.com/embed/dQw4w9WgXcQ', // Dia 2 - Ex 2
+  'https://www.youtube.com/embed/dQw4w9WgXcQ', // Dia 2 - Ex 3
+  'https://www.youtube.com/embed/dQw4w9WgXcQ', // Dia 3 - Ex 1
+  'https://www.youtube.com/embed/dQw4w9WgXcQ', // Dia 3 - Ex 2
+  'https://www.youtube.com/embed/dQw4w9WgXcQ', // Dia 3 - Ex 3
+  'https://www.youtube.com/embed/dQw4w9WgXcQ', // Dia 4 - Ex 1
+  'https://www.youtube.com/embed/dQw4w9WgXcQ', // Dia 4 - Ex 2
+  'https://www.youtube.com/embed/dQw4w9WgXcQ', // Dia 4 - Ex 3
+  'https://www.youtube.com/embed/dQw4w9WgXcQ', // Dia 5 - Ex 1
+  'https://www.youtube.com/embed/dQw4w9WgXcQ', // Dia 5 - Ex 2
+  'https://www.youtube.com/embed/dQw4w9WgXcQ', // Dia 5 - Ex 3
 ];
 
-const generateExercises = (day: number) => {
-  if (day <= 10) {
-    // Fase 1: Mobilidade e Alívio
-    return [
-      { id: `d${day}-e1`, title: 'Respiração Diafragmática', description: 'Foque na expansão lateral das costelas para relaxar a tensão lombar.', videoUrl: VIDEOS[0], completed: false, duration: '3 min', intensity: 'Leve' as const },
-      { id: `d${day}-e2`, title: 'Mobilidade de Quadril', description: 'Solte a articulação para reduzir a sobrecarga na coluna.', videoUrl: VIDEOS[1], completed: false, duration: '5 min', intensity: 'Leve' as const },
-      { id: `d${day}-e3`, title: 'Gato-Camelo Suave', description: 'Movimente vértebra por vértebra, respeitando seu limite de dor.', videoUrl: VIDEOS[3], completed: false, duration: '4 min', intensity: 'Leve' as const },
-    ];
-  } else if (day <= 20) {
-    // Fase 2: Fortalecimento e Estabilidade
-    return [
-      { id: `d${day}-e1`, title: 'Ativação do Transverso', description: 'Pressione levemente o umbigo em direção à coluna sem prender o fôlego.', videoUrl: VIDEOS[2], completed: false, duration: '4 min', intensity: 'Moderada' as const },
-      { id: `d${day}-e2`, title: 'Ponte Glútea Estática', description: 'Fortaleça a base que sustenta sua coluna.', videoUrl: VIDEOS[4], completed: false, duration: '5 min', intensity: 'Moderada' as const },
-      { id: `d${day}-e3`, title: 'Pássaro-Cão Inicial', description: 'Mantenha o equilíbrio e a coluna neutra.', videoUrl: VIDEOS[5], completed: false, duration: '4 min', intensity: 'Moderada' as const },
-    ];
-  } else {
-    // Fase 3: Proteção e Manutenção
-    return [
-      { id: `d${day}-e1`, title: 'Rotação de Tronco Controlada', description: 'Ganhe amplitude de movimento com segurança.', videoUrl: VIDEOS[6], completed: false, duration: '5 min', intensity: 'Moderada' as const },
-      { id: `d${day}-e2`, title: 'Ponte com Elevação de Perna', description: 'Desafie sua estabilidade central.', videoUrl: VIDEOS[4], completed: false, duration: '6 min', intensity: 'Intensa' as const },
-      { id: `d${day}-e3`, title: 'Postura do Cavaleiro', description: 'Alongue os flexores do quadril para proteger a lombar.', videoUrl: VIDEOS[9], completed: false, duration: '4 min', intensity: 'Moderada' as const },
-    ];
-  }
-};
-
-const getObjective = (day: number) => {
-  if (day <= 10) return 'Começar a recuperar mobilidade e aliviar tensões.';
-  if (day <= 20) return 'Fortalecer a musculatura que protege sua lombar.';
-  return 'Transformar os ganhos em um novo hábito de proteção.';
-};
-
-const getTitle = (day: number) => {
-  if (day <= 10) return `Despertar da Coluna - Dia ${day}`;
-  if (day <= 20) return `Fortalecimento Seguro - Dia ${day}`;
-  return `Resiliência e Hábito - Dia ${day}`;
-};
-
 const MOTIVATIONAL_MESSAGES = [
-  "Grandes transformações começam com pequenos movimentos.",
   "Seu futuro agradece pelos cuidados de hoje.",
   "Movimento é um investimento na sua qualidade de vida.",
   "Pequenos passos geram grandes mudanças.",
+  "Continue avançando um dia de cada vez.",
   "Sua coluna merece esse cuidado especial.",
-  "A consistência é a chave para o alívio duradouro.",
+  "A consistência é a chave para o alívio.",
   "Hoje é um ótimo dia para se sentir melhor.",
   "Respeite o tempo do seu corpo.",
-  "Cada exercício é um tijolo na construção da sua saúde.",
-  "Você está no caminho certo para uma vida sem dor.",
-  "A mobilidade é liberdade.",
-  "Sinta a diferença de um corpo que se movimenta com consciência.",
-  "Fortalecer a base é proteger o seu centro.",
-  "Um minuto de exercício é melhor que nenhum.",
-  "Sua saúde é sua maior riqueza.",
-  "Respire fundo e sinta sua coluna relaxar.",
-  "O progresso não é linear, mas a persistência compensa.",
-  "Mantenha o foco na sua evolução.",
-  "Sua jornada de recuperação é única.",
-  "Celebre cada dia de programa concluído.",
-  "O hábito de se cuidar transforma a vida.",
-  "Sua postura reflete sua saúde interna.",
-  "Movimente-se por prazer, não por obrigação.",
-  "A dor não define quem você é.",
-  "Amanhã você será mais forte do que hoje.",
-  "Ouça os sinais do seu corpo.",
-  "A recuperação é uma maratona, não um sprint.",
-  "Seja gentil consigo mesmo hoje.",
-  "O conforto começa na consciência corporal.",
-  "Proteja sua coluna, ela é seu suporte.",
-  "Viver bem começa com movimentar-se bem.",
-  "A disciplina hoje é o alívio de amanhã.",
-  "Transforme seu desconforto em força.",
-  "Você é capaz de superar esse desafio.",
-  "Acredite no processo de cura do seu corpo.",
-  "Cada dia é uma nova oportunidade de melhora.",
-  "Seu corpo é sua casa, cuide bem dele.",
-  "A leveza vem com a prática constante.",
-  "Fortalecimento é segurança.",
-  "O equilíbrio é a meta, o movimento é o caminho.",
-  "Menos tensão, mais vida.",
-  "Sinta-se seguro em cada movimento.",
-  "A saúde da coluna é a base da juventude.",
-  "Mova-se para se sentir vivo.",
-  "Seu progresso é visível nos pequenos detalhes.",
-  "A gratidão pelo corpo gera saúde.",
-  "Persista, os resultados virão.",
-  "O Super Coluna é seu guia, você é o herói.",
-  "Continue avançando um dia de cada vez.",
-  "Parabéns por priorizar você hoje."
+  "A mobilidade é a sua liberdade.",
+  "Fortalecer a base é proteger o seu centro."
 ];
 
-export const PROGRAM_DAYS: DayPlan[] = Array.from({ length: 30 }, (_, i) => ({
-  day: i + 1,
-  title: getTitle(i + 1),
-  objective: getObjective(i + 1),
-  completed: false,
-  exercises: generateExercises(i + 1),
-  motivationalMessage: MOTIVATIONAL_MESSAGES[i % MOTIVATIONAL_MESSAGES.length],
-}));
-
-export const BONUS_ROUTINES = [
-  {
-    id: 'b1',
-    title: 'Alongamentos para Escritório',
-    description: 'Série rápida para fazer sentado. Ideal para quem passa mais de 4h em frente ao computador.',
-    videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
-  },
-  {
-    id: 'b2',
-    title: 'Alongamentos para Motoristas',
-    description: 'Foco na descompressão lombar e relaxamento cervical para longas viagens.',
-    videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
-  },
-  {
-    id: 'b3',
-    title: 'Rotina Matinal de Ativação',
-    description: 'Comece o dia sem aquela sensação de travamento. 5 minutos para despertar.',
-    videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
-  },
-  {
-    id: 'b4',
-    title: 'Rotina Noturna de Relaxamento',
-    description: 'Prepare sua coluna para um sono reparador, diminuindo a rigidez noturna.',
-    videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
-  },
-  {
-    id: 'b5',
-    title: 'Postura Sentada Ergonômica',
-    description: 'Aprenda a organizar seu corpo enquanto trabalha para evitar dores.',
-    videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
-  },
+const EDUCATIONAL_VIDEOS = [
+  { title: 'Por que sentimos dor lombar?', url: 'https://www.youtube.com/embed/dQw4w9WgXcQ' },
+  { title: 'Hábitos que prejudicam sua coluna', url: 'https://www.youtube.com/embed/dQw4w9WgXcQ' },
+  { title: 'Como proteger sua lombar no dia a dia', url: 'https://www.youtube.com/embed/dQw4w9WgXcQ' },
 ];
 
-export const CHECKIN_FEEDBACK = {
-  'Muito melhor': "Excelente. Seu corpo está respondendo de forma magnífica ao programa!",
-  'Melhor': "Ótimo progresso. Continue seguindo o plano com dedicação.",
-  'Igual': "Persistência é fundamental. O corpo precisa de repetição para consolidar as mudanças.",
-  'Pior': "Observe seus movimentos e mantenha os exercícios sempre dentro do seu limite de conforto.",
-  'Muito pior': "Considere reduzir a intensidade e procurar orientação profissional se os sintomas persistirem.",
+const generateExercisesForDay = (day: number) => {
+  // A cada 5 dias, o ciclo reinicia (Dias 1-5, 6-10, etc.)
+  const cycleDay = ((day - 1) % 5) + 1;
+  const startIndex = (cycleDay - 1) * 3;
+
+  const titles = [
+    ['Respiração Diafragmática', 'Mobilidade de Quadril', 'Gato-Camelo'],
+    ['Ativação do Core', 'Ponte Glútea', 'Pássaro-Cão'],
+    ['Alongamento Cervical', 'Rotação de Tronco', 'Postura do Cavaleiro'],
+    ['Liberação Miofascial', 'Fortalecimento Eretores', 'Equilíbrio Unipodal'],
+    ['Mobilidade Torácica', 'Agachamento Seguro', 'Caminhada Consciente']
+  ];
+
+  const descriptions = [
+    ['Foque na expansão lateral das costelas.', 'Solte a articulação para reduzir sobrecarga.', 'Movimente vértebra por vértebra suavemente.'],
+    ['Pressione o umbigo em direção à coluna.', 'Fortaleça a base que sustenta sua lombar.', 'Mantenha o equilíbrio e a coluna neutra.'],
+    ['Relaxe a tensão acumulada nos ombros.', 'Ganhe amplitude de movimento com segurança.', 'Alongue os flexores do quadril.'],
+    ['Use uma bolinha para soltar pontos de tensão.', 'Sustente o tronco com a força da coluna.', 'Estabilize seu centro de gravidade.'],
+    ['Melhore a postura da parte superior.', 'Aprenda a sentar e levantar sem dor.', 'Integre o movimento ao seu dia a dia.']
+  ];
+
+  const currentTitles = titles[cycleDay - 1];
+  const currentDescs = descriptions[cycleDay - 1];
+
+  return [
+    { id: `d${day}-e1`, title: currentTitles[0], description: currentDescs[0], videoUrl: EXERCISE_VIDEOS[startIndex], completed: false, duration: '3 min', intensity: 'Leve' as const },
+    { id: `d${day}-e2`, title: currentTitles[1], description: currentDescs[1], videoUrl: EXERCISE_VIDEOS[startIndex + 1], completed: false, duration: '5 min', intensity: 'Leve' as const },
+    { id: `d${day}-e3`, title: currentTitles[2], description: currentDescs[2], videoUrl: EXERCISE_VIDEOS[startIndex + 2], completed: false, duration: '4 min', intensity: 'Leve' as const },
+  ];
 };
 
+export const PROGRAM_DAYS: DayPlan[] = Array.from({ length: 30 }, (_, i) => {
+  const day = i + 1;
+  const phase = day <= 10 ? 'Mobilidade e Alívio' : day <= 20 ? 'Fortalecimento' : 'Manutenção';
+  
+  return {
+    day,
+    title: `Dia ${day} - ${phase}`,
+    objective: day <= 10 ? 'Preparar seu corpo para se movimentar melhor.' : day <= 20 ? 'Fortalecer a musculatura de proteção.' : 'Consolidar novos hábitos saudáveis.',
+    completed: false,
+    exercises: generateExercisesForDay(day),
+    motivationalMessage: MOTIVATIONAL_MESSAGES[i % MOTIVATIONAL_MESSAGES.length],
+  };
+});
+
+export const BONUS_ROUTINES = [
+  { id: 'b1', title: 'Alongamentos para Escritório', description: 'Série rápida para fazer sentado durante o trabalho.', videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ' },
+  { id: 'b2', title: 'Alongamentos para Motoristas', description: 'Foco na descompressão lombar para longas viagens.', videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ' },
+  { id: 'b3', title: 'Alongamentos para Quem Trabalha Sentado', description: 'Compensação postural para evitar o encurtamento.', videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ' },
+  { id: 'b4', title: 'Rotina Matinal', description: '5 minutos para despertar o corpo sem travamentos.', videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ' },
+  { id: 'b5', title: 'Rotina Noturna', description: 'Prepare sua coluna para um sono reparador.', videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ' },
+];
+
+export const EDUCATIONAL_CONTENT = EDUCATIONAL_VIDEOS;
+export const CHECKIN_FEEDBACK = {
+  'Muito melhor': "Excelente. Seu corpo está respondendo de forma magnífica!",
+  'Melhor': "Ótimo progresso. Continue seguindo o plano.",
+  'Igual': "Persistência é fundamental. O corpo precisa de repetição.",
+  'Pior': "Observe seus movimentos e mantenha o conforto.",
+  'Muito pior': "Reduza a intensidade e procure orientação se necessário.",
+};
 export const MOTIVATIONAL_QUOTES = MOTIVATIONAL_MESSAGES;

@@ -3,9 +3,8 @@
 import { useProgramStore } from '@/hooks/use-program-store';
 import { BottomNav } from '@/components/navigation/bottom-nav';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart';
-import { LineChart, Line, XAxis, YAxis, CartesianGrid, ResponsiveContainer } from 'recharts';
-import { Sparkles, TrendingDown, Info, AlertCircle } from 'lucide-react';
+import { LineChart, Line, XAxis, YAxis, CartesianGrid, ResponsiveContainer, Tooltip } from 'recharts';
+import { Sparkles, TrendingDown, Info, AlertCircle, Calendar, CheckCircle2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { aiProgressNarrative } from '@/ai/flows/ai-progress-narrative-flow';
 
@@ -59,16 +58,18 @@ export default function EvolutionPage() {
 
   return (
     <div className="min-h-screen pb-24 bg-background">
-      <header className="p-6 bg-white border-b">
-        <h1 className="text-2xl font-bold font-headline text-primary">Minha Evolução</h1>
-        <p className="text-muted-foreground text-sm">Visualize seus resultados concretos.</p>
+      <header className="p-8 bg-white border-b text-center">
+        <h1 className="text-2xl font-black font-headline text-primary">Minha Evolução</h1>
+        <p className="text-muted-foreground text-sm font-medium">Resultados da sua jornada de saúde.</p>
       </header>
 
       <main className="p-4 space-y-6 max-w-md mx-auto">
-        <Card className="border-none shadow-sm overflow-hidden bg-gradient-to-br from-primary to-primary/90 text-white">
+        <Card className="border-none shadow-xl overflow-hidden bg-gradient-to-br from-primary to-primary/80 text-white relative">
+          <div className="absolute top-0 right-0 p-4 opacity-10">
+            <Sparkles className="w-24 h-24" />
+          </div>
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-accent" />
+            <CardTitle className="text-[10px] font-black tracking-[0.2em] flex items-center gap-2">
               ANÁLISE SUPER COLUNA
             </CardTitle>
           </CardHeader>
@@ -77,15 +78,14 @@ export default function EvolutionPage() {
               <div className="space-y-2 animate-pulse">
                 <div className="h-4 bg-white/20 rounded w-full"></div>
                 <div className="h-4 bg-white/20 rounded w-3/4"></div>
-                <div className="h-4 bg-white/20 rounded w-5/6"></div>
               </div>
             ) : narrative ? (
               <p className="text-sm leading-relaxed italic opacity-90 whitespace-pre-wrap">{narrative}</p>
             ) : (
               <div className="flex flex-col items-center text-center gap-4 py-4">
-                <AlertCircle className="w-10 h-10 opacity-50" />
-                <p className="text-sm opacity-80">
-                  Realize check-ins e avaliações periódicas para gerar sua narrativa de evolução com Inteligência Artificial.
+                <AlertCircle className="w-8 h-8 opacity-50" />
+                <p className="text-xs opacity-80 font-medium">
+                  Realize check-ins periódicos para gerar sua análise evolutiva.
                 </p>
               </div>
             )}
@@ -93,29 +93,32 @@ export default function EvolutionPage() {
         </Card>
 
         <section className="space-y-4">
-          <h3 className="font-bold flex items-center gap-2">
+          <h3 className="font-bold text-lg flex items-center gap-2 px-2">
             <TrendingDown className="w-5 h-5 text-accent" />
             Nível de Dor & Rigidez
           </h3>
-          <Card className="border-none shadow-sm">
-            <CardContent className="pt-6 h-64">
+          <Card className="border-none shadow-sm bg-white/50 backdrop-blur-sm">
+            <CardContent className="pt-8 h-72">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={chartData}>
-                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f0f0f0" />
-                  <XAxis dataKey="date" axisLine={false} tickLine={false} tick={{fontSize: 12}} />
-                  <YAxis axisLine={false} tickLine={false} tick={{fontSize: 12}} domain={[0, 10]} />
-                  <Line type="monotone" dataKey="dor" stroke="hsl(var(--primary))" strokeWidth={3} dot={{ r: 4 }} />
-                  <Line type="monotone" dataKey="rigidez" stroke="hsl(var(--accent))" strokeWidth={3} dot={{ r: 4 }} />
+                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />
+                  <XAxis dataKey="date" axisLine={false} tickLine={false} tick={{fontSize: 10, fontWeight: 700}} dy={10} />
+                  <YAxis axisLine={false} tickLine={false} tick={{fontSize: 10, fontWeight: 700}} domain={[0, 10]} dx={-10} />
+                  <Tooltip 
+                    contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)' }}
+                  />
+                  <Line type="monotone" dataKey="dor" stroke="hsl(var(--primary))" strokeWidth={4} dot={{ r: 5, strokeWidth: 2, fill: 'white' }} />
+                  <Line type="monotone" dataKey="rigidez" stroke="hsl(var(--accent))" strokeWidth={4} dot={{ r: 5, strokeWidth: 2, fill: 'white' }} />
                 </LineChart>
               </ResponsiveContainer>
-              <div className="flex justify-center gap-4 mt-4 text-[10px] font-bold uppercase">
-                <div className="flex items-center gap-1">
-                  <div className="w-3 h-3 bg-primary rounded-full"></div>
+              <div className="flex justify-center gap-6 mt-6 text-[10px] font-black uppercase tracking-widest text-muted-foreground">
+                <div className="flex items-center gap-2">
+                  <div className="w-2.5 h-2.5 bg-primary rounded-full"></div>
                   <span>Dor Lombar</span>
                 </div>
-                <div className="flex items-center gap-1">
-                  <div className="w-3 h-3 bg-accent rounded-full"></div>
-                  <span>Rigidez Matinal</span>
+                <div className="flex items-center gap-2">
+                  <div className="w-2.5 h-2.5 bg-accent rounded-full"></div>
+                  <span>Rigidez</span>
                 </div>
               </div>
             </CardContent>
@@ -123,25 +126,29 @@ export default function EvolutionPage() {
         </section>
 
         <section className="grid grid-cols-2 gap-4">
-          <Card className="border-none shadow-sm bg-white">
-            <CardContent className="p-4 text-center">
-              <p className="text-[10px] font-bold text-muted-foreground uppercase">Dias Seguidos</p>
-              <p className="text-3xl font-black text-primary">{profile.streak}</p>
+          <Card className="border-none shadow-sm bg-white rounded-[1.5rem]">
+            <CardContent className="p-6 flex flex-col items-center gap-1">
+              <Calendar className="w-5 h-5 text-primary opacity-50 mb-1" />
+              <p className="text-[10px] font-black text-muted-foreground uppercase tracking-wider">Dias Ativos</p>
+              <p className="text-3xl font-black text-primary">{profile.completedDays.length}</p>
             </CardContent>
           </Card>
-          <Card className="border-none shadow-sm bg-white">
-            <CardContent className="p-4 text-center">
-              <p className="text-[10px] font-bold text-muted-foreground uppercase">Exercícios</p>
-              <p className="text-3xl font-black text-accent">{profile.totalExercises}</p>
+          <Card className="border-none shadow-sm bg-white rounded-[1.5rem]">
+            <CardContent className="p-6 flex flex-col items-center gap-1">
+              <CheckCircle2 className="w-5 h-5 text-accent opacity-50 mb-1" />
+              <p className="text-[10px] font-black text-muted-foreground uppercase tracking-wider">Check-ins</p>
+              <p className="text-3xl font-black text-accent">{profile.history.checkIns.length}</p>
             </CardContent>
           </Card>
         </section>
 
-        <Card className="border-none shadow-sm bg-secondary/30">
-          <CardContent className="p-4 flex items-start gap-3">
-            <Info className="w-5 h-5 text-primary shrink-0 mt-1" />
-            <p className="text-xs text-muted-foreground">
-              A evolução é um processo contínuo. Mesmo em dias em que a dor pareça igual, seu corpo está se fortalecendo e criando resiliência.
+        <Card className="border-none shadow-sm bg-primary/5 rounded-[1.5rem] border border-primary/10">
+          <CardContent className="p-6 flex items-start gap-4">
+            <div className="bg-primary/10 p-2 rounded-xl">
+              <Info className="w-5 h-5 text-primary shrink-0" />
+            </div>
+            <p className="text-xs text-muted-foreground leading-relaxed font-medium">
+              Sua evolução é um processo de resiliência. Mesmo em dias sem mudanças drásticas, seu corpo está se adaptando e ficando mais forte.
             </p>
           </CardContent>
         </Card>
