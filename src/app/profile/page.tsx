@@ -5,7 +5,7 @@ import { BottomNav } from '@/components/navigation/bottom-nav';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { LogOut, Mail, Settings, Calendar, History, Download } from 'lucide-react';
+import { LogOut, Mail, Settings, Calendar, History, Download, Award } from 'lucide-react';
 
 export default function ProfilePage() {
   const { profile, isLoaded, progressPercentage } = useProgramStore();
@@ -50,16 +50,18 @@ export default function ProfilePage() {
 
         {progressPercentage === 100 && (
           <Card className="bg-primary text-white border-none">
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-lg">
-                <Download className="w-5 h-5 text-accent" />
+            <CardHeader className="pb-2">
+              <CardTitle className="flex items-center gap-2 text-lg font-headline">
+                <Award className="w-6 h-6 text-accent" />
                 Seu Certificado
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
-              <p className="text-sm opacity-90">Parabéns! Você concluiu os 30 dias do programa Super Coluna.</p>
-              <Button variant="secondary" className="w-full rounded-full font-bold">
-                Baixar Certificado Digital
+              <p className="text-sm opacity-90 leading-relaxed">
+                Certificamos que <strong>{profile.name}</strong> concluiu com sucesso o Desafio 30 Dias Super Coluna, demonstrando comprometimento com sua mobilidade, fortalecimento e qualidade de vida.
+              </p>
+              <Button variant="secondary" className="w-full rounded-full font-bold shadow-lg">
+                <Download className="w-4 h-4 mr-2" /> Baixar Certificado Digital
               </Button>
             </CardContent>
           </Card>
@@ -73,23 +75,26 @@ export default function ProfilePage() {
           <div className="space-y-2">
             {profile.history.checkIns.length > 0 ? (
               profile.history.checkIns.slice().reverse().map((check, i) => (
-                <div key={i} className="bg-white p-4 rounded-xl flex justify-between items-center shadow-sm">
+                <div key={i} className="bg-white p-4 rounded-xl flex justify-between items-center shadow-sm border border-black/5">
                   <div className="flex items-center gap-3">
                     <Calendar className="w-4 h-4 text-muted-foreground" />
                     <span className="text-sm font-medium">{new Date(check.date).toLocaleDateString('pt-BR')}</span>
                   </div>
-                  <span className="text-xs font-bold text-accent bg-accent/10 px-3 py-1 rounded-full uppercase">
+                  <span className="text-[10px] font-bold text-accent bg-accent/10 px-3 py-1 rounded-full uppercase tracking-tighter">
                     {check.lumbarStatus}
                   </span>
                 </div>
               ))
             ) : (
-              <p className="text-sm text-center text-muted-foreground py-8">Nenhum check-in registrado ainda.</p>
+              <div className="text-center py-10 bg-secondary/30 rounded-2xl">
+                <History className="w-10 h-10 text-muted-foreground/30 mx-auto mb-2" />
+                <p className="text-sm text-muted-foreground">Nenhum check-in registrado ainda.</p>
+              </div>
             )}
           </div>
         </section>
 
-        <Button variant="destructive" className="w-full rounded-xl gap-2 mt-8">
+        <Button variant="ghost" className="w-full rounded-xl gap-2 mt-8 text-destructive hover:bg-destructive/5">
           <LogOut className="w-4 h-4" /> Sair do Aplicativo
         </Button>
       </main>

@@ -5,13 +5,18 @@ import { BottomNav } from '@/components/navigation/bottom-nav';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { Card, CardContent } from '@/components/ui/card';
-import { ChevronRight, PlayCircle, Trophy, Activity, Calendar } from 'lucide-react';
+import { PlayCircle, Trophy, Activity, Calendar, Sparkles, AlertCircle } from 'lucide-react';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import { CheckInStatus } from '@/lib/types';
+import { useToast } from '@/hooks/use-toast';
 
 export default function Home() {
-  const { profile, days, progressPercentage, isLoaded } = useProgramStore();
+  const { profile, days, progressPercentage, isLoaded, currentQuote, addCheckIn } = useProgramStore();
   const [greeting, setGreeting] = useState('Bem-vindo');
+  const [checkInOpen, setCheckInOpen] = useState(false);
+  const { toast } = useToast();
 
   useEffect(() => {
     const hour = new Date().getHours();
@@ -24,6 +29,15 @@ export default function Home() {
 
   const currentDayNum = profile.completedDays.length + 1;
   const currentDay = days.find(d => d.day === currentDayNum) || days[days.length - 1];
+
+  const handleCheckIn = (status: CheckInStatus) => {
+    const feedback = addCheckIn(status);
+    setCheckInOpen(false);
+    toast({
+      title: "Check-in Realizado!",
+      description: feedback,
+    });
+  };
 
   return (
     <div className="min-h-screen pb-24">
@@ -73,23 +87,52 @@ export default function Home() {
           </CardContent>
         </Card>
 
+        <section className="bg-white p-4 rounded-2xl shadow-sm border border-primary/5">
+           <div className="flex items-start gap-3">
+             <Sparkles className="w-5 h-5 text-accent shrink-0 mt-1" />
+             <p className="text-sm italic text-muted-foreground leading-relaxed">
+               "{currentQuote}"
+             </p>
+           </div>
+        </section>
+
         <section>
           <div className="flex justify-between items-center mb-4">
-            <h3 className="font-bold text-lg font-headline">Quick Actions</h3>
+            <h3 className="font-bold text-lg font-headline">Acesso Rápido</h3>
           </div>
           <div className="grid grid-cols-2 gap-4">
-            <Link href="/program" className="block">
-              <Card className="hover:bg-accent/5 transition-colors cursor-pointer border-none shadow-sm">
-                <CardContent className="p-4 flex flex-col items-center text-center gap-2">
-                  <Calendar className="w-8 h-8 text-primary" />
-                  <span className="text-sm font-bold">30 Dias</span>
-                </CardContent>
-              </Card>
-            </Link>
+            <Dialog open={checkInOpen} onOpenChange={setCheckInOpen}>
+              <DialogTrigger asChild>
+                <Card className="hover:bg-accent/5 transition-colors cursor-pointer border-none shadow-sm">
+                  <CardContent className="p-4 flex flex-col items-center text-center gap-2">
+                    <Activity className="w-8 h-8 text-accent" />
+                    <span className="text-sm font-bold">Check-in</span>
+                  </CardContent>
+                </Card>
+              </DialogTrigger>
+              <DialogContent className="max-w-xs rounded-3xl">
+                <DialogHeader>
+                  <DialogTitle className="text-center font-headline">Como está sua lombar agora?</DialogTitle>
+                </DialogHeader>
+                <div className="grid gap-2 pt-4">
+                  {(['Muito melhor', 'Melhor', 'Igual', 'Pior', 'Muito pior'] as CheckInStatus[]).map((status) => (
+                    <Button 
+                      key={status} 
+                      variant="outline" 
+                      className="rounded-xl font-medium justify-center"
+                      onClick={() => handleCheckIn(status)}
+                    >
+                      {status}
+                    </Button>
+                  ))}
+                </div>
+              </DialogContent>
+            </Dialog>
+            
             <Link href="/bonus" className="block">
               <Card className="hover:bg-accent/5 transition-colors cursor-pointer border-none shadow-sm">
                 <CardContent className="p-4 flex flex-col items-center text-center gap-2">
-                  <Trophy className="w-8 h-8 text-accent" />
+                  <Trophy className="w-8 h-8 text-primary" />
                   <span className="text-sm font-bold">Bônus</span>
                 </CardContent>
               </Card>
@@ -98,18 +141,21 @@ export default function Home() {
         </section>
 
         {!profile.initialAssessment && (
-          <Card className="bg-accent text-white border-none">
-            <CardContent className="p-4 flex justify-between items-center">
-              <div>
-                <p className="font-bold">Avaliação Inicial</p>
-                <p className="text-xs opacity-90">Defina seu ponto de partida agora.</p>
+          <Card className="bg-accent text-white border-none overflow-hidden relative">
+            <CardContent className="p-5 flex justify-between items-center z-10 relative">
+              <div className="space-y-1">
+                <p className="font-bold text-lg">Avaliação Inicial</p>
+                <p className="text-xs opacity-90">Personalize sua jornada e veja sua evolução.</p>
               </div>
               <Link href="/assessment">
-                <Button variant="secondary" size="sm" className="rounded-full">
+                <Button variant="secondary" size="sm" className="rounded-full font-bold px-6">
                   Começar
                 </Button>
               </Link>
             </CardContent>
+            <div className="absolute top-0 right-0 p-4 opacity-10">
+              <AlertCircle className="w-24 h-24" />
+            </div>
           </Card>
         )}
       </main>

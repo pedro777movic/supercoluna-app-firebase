@@ -4,18 +4,21 @@ import { useProgramStore } from '@/hooks/use-program-store';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Slider } from '@/components/ui/slider';
-import { ChevronLeft, ChevronRight, Check } from 'lucide-react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Assessment } from '@/lib/types';
+import { cn } from '@/lib/utils';
 
 const STEPS = [
   { key: 'painLevel', label: 'Qual seu nível de dor lombar hoje?', desc: '0 (sem dor) a 10 (dor extrema)' },
   { key: 'morningPain', label: 'Dor ao acordar', desc: 'Intensidade da dor logo nos primeiros minutos.' },
-  { key: 'sittingPain', label: 'Dor ao ficar sentado', desc: 'Desconforto após 20 minutos de repouso sentado.' },
+  { key: 'sittingPain', label: 'Dor ao ficar sentado', desc: 'Desconforto após 20 minutos na mesma posição.' },
   { key: 'walkingPain', label: 'Dor ao caminhar', desc: 'Limitação ou dor durante a caminhada.' },
   { key: 'morningStiffness', label: 'Rigidez pela manhã', desc: 'Sensação de "travamento" ou dificuldade de movimento.' },
   { key: 'difficultyBending', label: 'Dificuldade para abaixar', desc: 'Medo ou dor ao realizar flexão de tronco.' },
+  { key: 'lockingSensation', label: 'Sensação de travamento', desc: 'Sentir que a coluna pode "travar" a qualquer momento.' },
+  { key: 'generalMobility', label: 'Mobilidade geral', desc: 'Sua percepção de quão livre seu corpo está para se mover.' },
 ];
 
 export default function AssessmentPage() {
@@ -27,6 +30,8 @@ export default function AssessmentPage() {
     walkingPain: 5,
     morningStiffness: 5,
     difficultyBending: 5,
+    lockingSensation: 5,
+    generalMobility: 5,
   });
   const { updateAssessment } = useProgramStore();
   const router = useRouter();
@@ -100,8 +105,4 @@ export default function AssessmentPage() {
       </div>
     </div>
   );
-}
-
-function cn(...inputs: any[]) {
-  return inputs.filter(Boolean).join(' ');
 }

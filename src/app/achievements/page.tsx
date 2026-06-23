@@ -3,16 +3,17 @@
 import { useProgramStore } from '@/hooks/use-program-store';
 import { BottomNav } from '@/components/navigation/bottom-nav';
 import { Card, CardContent } from '@/components/ui/card';
-import { Trophy, Star, Target, Zap, Shield, Award } from 'lucide-react';
+import { Trophy, Star, Target, Zap, Shield, Award, Crown } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const ACHIEVEMENTS = [
-  { id: 'first', title: 'Primeiro Passo', desc: 'Concluiu o primeiro dia.', icon: Award, condition: (p: any) => p.completedDays.length >= 1 },
-  { id: 'streak3', title: 'Foco Inicial', desc: '3 dias seguidos ativos.', icon: Zap, condition: (p: any) => p.streak >= 3 },
-  { id: 'streak7', title: 'Hábito Criado', desc: '7 dias seguidos de dedicação.', icon: Star, condition: (p: any) => p.streak >= 7 },
-  { id: 'half', title: 'Metade do Caminho', desc: '15 dias de programa.', icon: Shield, condition: (p: any) => p.completedDays.length >= 15 },
-  { id: 'veteran', title: 'Super Coluna', desc: '30 dias concluídos.', icon: Trophy, condition: (p: any) => p.completedDays.length >= 30 },
-  { id: 'exercises100', title: 'Mestre do Movimento', desc: '100 exercícios realizados.', icon: Target, condition: (p: any) => p.totalExercises >= 100 },
+  { id: 'first', title: 'Primeiro Passo', desc: 'Você iniciou sua jornada.', icon: Award, condition: (p: any) => p.completedDays.length >= 1 },
+  { id: 'streak3', title: 'Foco Inicial', desc: 'Os hábitos começam a se formar.', icon: Zap, condition: (p: any) => p.streak >= 3 },
+  { id: 'streak7', title: 'Comprometimento', desc: 'Uma semana completa de dedicação.', icon: Star, condition: (p: any) => p.streak >= 7 },
+  { id: 'half', title: 'Metade do Caminho', desc: 'Você já percorreu metade do caminho.', icon: Shield, condition: (p: any) => p.completedDays.length >= 15 },
+  { id: 'habit', title: 'Hábito Forte', desc: 'Seu novo hábito está ficando mais forte.', icon: Target, condition: (p: any) => p.completedDays.length >= 21 },
+  { id: 'veteran', title: 'Super Coluna', desc: 'Parabéns por concluir o desafio.', icon: Trophy, condition: (p: any) => p.completedDays.length >= 30 },
+  { id: 'exercises100', title: 'Mestre do Movimento', desc: 'Consistência gera transformação.', icon: Crown, condition: (p: any) => p.totalExercises >= 100 },
 ];
 
 export default function AchievementsPage() {

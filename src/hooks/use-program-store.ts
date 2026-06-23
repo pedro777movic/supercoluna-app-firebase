@@ -1,10 +1,10 @@
 "use client"
 
 import { useState, useEffect } from 'react';
-import { UserProfile, Assessment, CheckIn, DayPlan } from '@/lib/types';
-import { PROGRAM_DAYS } from '@/lib/program-data';
+import { UserProfile, Assessment, CheckIn, DayPlan, CheckInStatus } from '@/lib/types';
+import { PROGRAM_DAYS, CHECKIN_FEEDBACK, MOTIVATIONAL_QUOTES } from '@/lib/program-data';
 
-const STORAGE_KEY = 'super_coluna_state';
+const STORAGE_KEY = 'super_coluna_state_v2';
 
 const DEFAULT_PROFILE: UserProfile = {
   name: 'Usuário',
@@ -22,6 +22,7 @@ export function useProgramStore() {
   const [profile, setProfile] = useState<UserProfile>(DEFAULT_PROFILE);
   const [days, setDays] = useState<DayPlan[]>(PROGRAM_DAYS);
   const [isLoaded, setIsLoaded] = useState(false);
+  const [currentQuote, setCurrentQuote] = useState('');
 
   useEffect(() => {
     const saved = localStorage.getItem(STORAGE_KEY);
@@ -35,6 +36,7 @@ export function useProgramStore() {
       }
     }
     setIsLoaded(true);
+    setCurrentQuote(MOTIVATIONAL_QUOTES[Math.floor(Math.random() * MOTIVATIONAL_QUOTES.length)]);
   }, []);
 
   useEffect(() => {
@@ -57,7 +59,12 @@ export function useProgramStore() {
     }));
   };
 
-  const addCheckIn = (checkIn: CheckIn) => {
+  const addCheckIn = (status: CheckInStatus) => {
+    const checkIn: CheckIn = {
+      date: new Date().toISOString(),
+      lumbarStatus: status
+    };
+    
     setProfile(prev => ({
       ...prev,
       history: {
@@ -65,6 +72,8 @@ export function useProgramStore() {
         checkIns: [...prev.history.checkIns, checkIn]
       }
     }));
+    
+    return CHECKIN_FEEDBACK[status];
   };
 
   const toggleExercise = (dayNum: number, exerciseId: string) => {
@@ -80,18 +89,21 @@ export function useProgramStore() {
       const wasCompleted = day.exercises[exIdx].completed;
       day.exercises[exIdx].completed = !wasCompleted;
 
-      // Check if all exercises in day are done
-      day.completed = day.exercises.every(e => e.completed);
+      const justCompletedEx = !wasCompleted;
       
+      // Check if all exercises in day are done
+      const allDone = day.exercises.every(e => e.completed);
+      const dayBecameCompleted = allDone && !day.completed;
+      
+      day.completed = allDone;
       newDays[dayIdx] = day;
 
-      // Update profile stats if it became completed
-      if (day.completed && !profile.completedDays.includes(dayNum)) {
+      if (justCompletedEx) {
         setProfile(p => ({
           ...p,
-          completedDays: [...p.completedDays, dayNum],
           totalExercises: p.totalExercises + 1,
-          streak: p.streak + 1
+          completedDays: dayBecameCompleted ? Array.from(new Set([...p.completedDays, dayNum])) : p.completedDays,
+          streak: dayBecameCompleted ? p.streak + 1 : p.streak
         }));
       }
 
@@ -108,6 +120,7 @@ export function useProgramStore() {
     updateAssessment,
     addCheckIn,
     toggleExercise,
-    progressPercentage
+    progressPercentage,
+    currentQuote
   };
 }

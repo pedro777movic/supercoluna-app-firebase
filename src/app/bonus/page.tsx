@@ -1,10 +1,10 @@
 "use client"
 
 import { BottomNav } from '@/components/navigation/bottom-nav';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { BONUS_ROUTINES } from '@/lib/program-data';
 import { Button } from '@/components/ui/button';
-import { ChevronLeft, PlayCircle } from 'lucide-react';
+import { ChevronLeft, Info } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 
 export default function BonusPage() {
@@ -22,7 +22,14 @@ export default function BonusPage() {
         </div>
       </header>
 
-      <main className="p-4 space-y-4 max-w-md mx-auto">
+      <main className="p-4 space-y-6 max-w-md mx-auto">
+        <div className="bg-primary/5 p-4 rounded-2xl border border-primary/10 flex gap-3">
+          <Info className="w-5 h-5 text-primary shrink-0 mt-0.5" />
+          <p className="text-xs text-muted-foreground leading-relaxed">
+            Estas rotinas foram desenhadas para momentos específicos do seu dia. Elas não substituem o programa principal, mas ajudam a manter sua coluna protegida durante atividades rotineiras.
+          </p>
+        </div>
+
         {BONUS_ROUTINES.map((routine) => (
           <Card key={routine.id} className="overflow-hidden border-none shadow-sm group">
             <div className="aspect-video bg-black relative">
@@ -36,7 +43,7 @@ export default function BonusPage() {
             </div>
             <CardContent className="p-4">
               <h3 className="font-bold text-lg mb-1">{routine.title}</h3>
-              <p className="text-sm text-muted-foreground">
+              <p className="text-sm text-muted-foreground leading-relaxed">
                 {routine.description}
               </p>
             </CardContent>

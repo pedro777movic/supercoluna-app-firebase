@@ -5,12 +5,16 @@ export type Assessment = {
   walkingPain: number;
   morningStiffness: number;
   difficultyBending: number;
+  lockingSensation: number;
+  generalMobility: number;
   date?: string;
 };
 
+export type CheckInStatus = 'Muito melhor' | 'Melhor' | 'Igual' | 'Pior' | 'Muito pior';
+
 export type CheckIn = {
   date: string;
-  lumbarStatus: 'Muito melhor' | 'Melhor' | 'Igual' | 'Pior' | 'Muito pior';
+  lumbarStatus: CheckInStatus;
 };
 
 export type Exercise = {
@@ -19,20 +23,17 @@ export type Exercise = {
   description: string;
   videoUrl: string;
   completed: boolean;
+  duration?: string;
+  intensity?: 'Leve' | 'Moderada' | 'Intensa';
 };
 
 export type DayPlan = {
   day: number;
+  title: string;
+  objective: string;
   exercises: Exercise[];
   completed: boolean;
-};
-
-export type Achievement = {
-  id: string;
-  title: string;
-  description: string;
-  icon: string;
-  unlocked: boolean;
+  motivationalMessage: string;
 };
 
 export type UserProfile = {
