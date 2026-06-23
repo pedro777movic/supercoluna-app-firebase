@@ -1,3 +1,4 @@
+
 "use client"
 
 import { useProgramStore } from '@/hooks/use-program-store';
@@ -6,11 +7,20 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { LogOut, Mail, Settings, Calendar, History, Download, Award } from 'lucide-react';
+import { useToast } from '@/hooks/use-toast';
 
 export default function ProfilePage() {
-  const { profile, isLoaded, progressPercentage } = useProgramStore();
+  const { profile, isLoaded, progressPercentage, logout } = useProgramStore();
+  const { toast } = useToast();
 
   if (!isLoaded) return null;
+
+  const handleDownloadCertificate = () => {
+    toast({
+      title: "Certificado solicitado",
+      description: "Seu certificado digital está sendo gerado e o download começará em instantes.",
+    });
+  };
 
   return (
     <div className="min-h-screen pb-24 bg-background">
@@ -49,7 +59,7 @@ export default function ProfilePage() {
         </section>
 
         {progressPercentage === 100 && (
-          <Card className="bg-primary text-white border-none">
+          <Card className="bg-primary text-white border-none shadow-lg animate-in zoom-in duration-500">
             <CardHeader className="pb-2">
               <CardTitle className="flex items-center gap-2 text-lg font-headline">
                 <Award className="w-6 h-6 text-accent" />
@@ -60,7 +70,11 @@ export default function ProfilePage() {
               <p className="text-sm opacity-90 leading-relaxed">
                 Certificamos que <strong>{profile.name}</strong> concluiu com sucesso o Desafio 30 Dias Super Coluna, demonstrando comprometimento com sua mobilidade, fortalecimento e qualidade de vida.
               </p>
-              <Button variant="secondary" className="w-full rounded-full font-bold shadow-lg">
+              <Button 
+                variant="secondary" 
+                className="w-full rounded-full font-bold shadow-lg active:scale-95 transition-all"
+                onClick={handleDownloadCertificate}
+              >
                 <Download className="w-4 h-4 mr-2" /> Baixar Certificado Digital
               </Button>
             </CardContent>
@@ -94,7 +108,11 @@ export default function ProfilePage() {
           </div>
         </section>
 
-        <Button variant="ghost" className="w-full rounded-xl gap-2 mt-8 text-destructive hover:bg-destructive/5">
+        <Button 
+          variant="ghost" 
+          className="w-full rounded-xl gap-2 mt-8 text-destructive hover:bg-destructive/5 active:scale-95 transition-all"
+          onClick={logout}
+        >
           <LogOut className="w-4 h-4" /> Sair do Aplicativo
         </Button>
       </main>

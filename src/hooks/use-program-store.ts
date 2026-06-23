@@ -2,6 +2,7 @@
 "use client"
 
 import { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import { UserProfile, Assessment, CheckIn, DayPlan, CheckInStatus } from '@/lib/types';
 import { PROGRAM_DAYS, CHECKIN_FEEDBACK, MOTIVATIONAL_QUOTES } from '@/lib/program-data';
 
@@ -9,8 +10,8 @@ const STORAGE_KEY = 'super_coluna_state_v3';
 const AUTH_KEY = 'super_coluna_auth';
 
 const DEFAULT_PROFILE: UserProfile = {
-  name: 'Usuário',
-  email: 'usuario@exemplo.com',
+  name: 'Usuário Super',
+  email: 'super@coluna.com',
   streak: 0,
   totalExercises: 0,
   completedDays: [],
@@ -26,6 +27,7 @@ export function useProgramStore() {
   const [isLoaded, setIsLoaded] = useState(false);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [currentQuote, setCurrentQuote] = useState('');
+  const router = useRouter();
 
   useEffect(() => {
     const saved = localStorage.getItem(STORAGE_KEY);
@@ -34,8 +36,8 @@ export function useProgramStore() {
     if (saved) {
       try {
         const parsed = JSON.parse(saved);
-        setProfile(parsed.profile);
-        setDays(parsed.days);
+        if (parsed.profile) setProfile(parsed.profile);
+        if (parsed.days) setDays(parsed.days);
       } catch (e) {
         console.error("Failed to load state", e);
       }
@@ -46,6 +48,7 @@ export function useProgramStore() {
     }
     
     setIsLoaded(true);
+    // Definimos a frase apenas no cliente para evitar erros de hidratação
     setCurrentQuote(MOTIVATIONAL_QUOTES[Math.floor(Math.random() * MOTIVATIONAL_QUOTES.length)]);
   }, []);
 
@@ -67,6 +70,7 @@ export function useProgramStore() {
   const logout = () => {
     setIsAuthenticated(false);
     localStorage.removeItem(AUTH_KEY);
+    router.push('/login');
   };
 
   const updateAssessment = (assessment: Assessment) => {

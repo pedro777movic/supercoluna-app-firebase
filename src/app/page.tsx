@@ -17,14 +17,14 @@ import { EDUCATIONAL_CONTENT } from '@/lib/program-data';
 
 const VertebraIcon = ({ className }: { className?: string }) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
-    <path d="M7 10h10M7 14h10M9 6v12M15 6v12" />
-    <rect x="5" y="4" width="14" height="16" rx="2" />
+    <path d="M12 2v20M9 6h6M8 10h8M9 14h6M8 18h8" />
+    <circle cx="12" cy="12" r="10" strokeOpacity="0.1" />
   </svg>
 );
 
 export default function Home() {
   const { profile, days, progressPercentage, isLoaded, isAuthenticated, currentQuote, addCheckIn } = useProgramStore();
-  const [greeting, setGreeting] = useState('Bem-vindo');
+  const [greeting, setGreeting] = useState('');
   const [checkInOpen, setCheckInOpen] = useState(false);
   const router = useRouter();
   const { toast } = useToast();
@@ -59,6 +59,7 @@ export default function Home() {
 
   return (
     <div className="min-h-screen pb-24 bg-background relative overflow-hidden">
+      {/* Elemento Anatômico Decorativo */}
       <div className="absolute top-40 -right-20 opacity-[0.03] pointer-events-none rotate-12">
         <VertebraIcon className="w-64 h-64" />
       </div>
@@ -67,7 +68,7 @@ export default function Home() {
         <div className="max-w-md mx-auto flex justify-between items-start">
           <div>
             <h1 className="text-[10px] font-bold opacity-70 uppercase tracking-[0.2em] font-headline">SUPER COLUNA</h1>
-            <p className="text-2xl font-bold mt-1">{greeting}, {profile.name}!</p>
+            <p className="text-2xl font-bold mt-1">{greeting ? `${greeting}, ${profile.name}!` : 'Bem-vindo!'}</p>
             <p className="text-primary-foreground/70 text-xs font-medium">Faltam {remainingDays} dias para seu novo hábito.</p>
           </div>
           <div className="bg-white/10 p-2.5 rounded-2xl backdrop-blur-md border border-white/20">
@@ -102,13 +103,13 @@ export default function Home() {
                 <div className="bg-primary text-white p-2.5 rounded-xl shadow-lg shadow-primary/20">
                   <PlayCircle className="w-5 h-5" />
                 </div>
-                <div>
+                <div className="max-w-[120px]">
                   <p className="text-[10px] text-muted-foreground font-bold uppercase tracking-wider">PRÓXIMA SESSÃO</p>
-                  <p className="text-sm font-bold text-primary truncate max-w-[120px]">{currentDay.exercises[0].title}</p>
+                  <p className="text-sm font-bold text-primary truncate">{currentDay.exercises[0].title}</p>
                 </div>
               </div>
               <Link href={`/program/${currentDayNum}`}>
-                <Button size="sm" className="rounded-full px-6 font-bold shadow-md">
+                <Button size="sm" className="rounded-full px-6 font-bold shadow-md transition-all active:scale-95">
                   COMEÇAR
                 </Button>
               </Link>
@@ -116,14 +117,16 @@ export default function Home() {
           </CardContent>
         </Card>
 
-        <section className="bg-white/50 backdrop-blur-sm p-4 rounded-2xl border border-primary/5 shadow-sm">
-           <div className="flex items-start gap-3">
-             <Sparkles className="w-4 h-4 text-accent shrink-0 mt-1" />
-             <p className="text-xs italic text-muted-foreground leading-relaxed font-medium">
-               "{currentQuote}"
-             </p>
-           </div>
-        </section>
+        {currentQuote && (
+          <section className="bg-white/50 backdrop-blur-sm p-4 rounded-2xl border border-primary/5 shadow-sm animate-in fade-in duration-1000">
+             <div className="flex items-start gap-3">
+               <Sparkles className="w-4 h-4 text-accent shrink-0 mt-1" />
+               <p className="text-xs italic text-muted-foreground leading-relaxed font-medium">
+                 "{currentQuote}"
+               </p>
+             </div>
+          </section>
+        )}
 
         <section className="space-y-4">
           <div className="flex items-center gap-2">
@@ -146,9 +149,15 @@ export default function Home() {
                     </CardContent>
                   </Card>
                 </DialogTrigger>
-                <DialogContent className="max-w-md rounded-[2.5rem] p-0 overflow-hidden">
+                <DialogContent className="max-w-md rounded-[2.5rem] p-0 overflow-hidden border-none">
                   <div className="aspect-video">
-                    <iframe className="w-full h-full" src={video.url} title={video.title} allowFullScreen></iframe>
+                    <iframe 
+                      className="w-full h-full" 
+                      src={video.url} 
+                      title={video.title} 
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                      allowFullScreen
+                    ></iframe>
                   </div>
                 </DialogContent>
               </Dialog>
@@ -161,7 +170,7 @@ export default function Home() {
           <div className="grid grid-cols-2 gap-4">
             <Dialog open={checkInOpen} onOpenChange={setCheckInOpen}>
               <DialogTrigger asChild>
-                <Card className="hover:bg-accent/5 transition-all cursor-pointer border-none shadow-sm rounded-2xl">
+                <Card className="hover:bg-accent/5 transition-all cursor-pointer border-none shadow-sm rounded-2xl active:scale-95">
                   <CardContent className="p-5 flex flex-col items-center text-center gap-3">
                     <div className="bg-accent/10 p-3 rounded-full">
                       <Activity className="w-6 h-6 text-accent" />
@@ -170,7 +179,7 @@ export default function Home() {
                   </CardContent>
                 </Card>
               </DialogTrigger>
-              <DialogContent className="max-w-xs rounded-[2.5rem] p-8">
+              <DialogContent className="max-w-xs rounded-[2.5rem] p-8 border-none">
                 <div className="text-center space-y-4">
                   <h2 className="font-headline text-xl font-bold">Como está sua lombar agora?</h2>
                   <div className="grid gap-2 pt-4">
@@ -190,7 +199,7 @@ export default function Home() {
             </Dialog>
             
             <Link href="/bonus">
-              <Card className="hover:bg-primary/5 transition-all cursor-pointer border-none shadow-sm rounded-2xl h-full">
+              <Card className="hover:bg-primary/5 transition-all cursor-pointer border-none shadow-sm rounded-2xl h-full active:scale-95">
                 <CardContent className="p-5 flex flex-col items-center text-center gap-3">
                   <div className="bg-primary/10 p-3 rounded-full">
                     <Trophy className="w-6 h-6 text-primary" />

@@ -1,3 +1,4 @@
+
 "use client"
 
 import { useProgramStore } from '@/hooks/use-program-store';
@@ -12,6 +13,11 @@ export default function EvolutionPage() {
   const { profile, isLoaded } = useProgramStore();
   const [narrative, setNarrative] = useState<string | null>(null);
   const [loadingNarrative, setLoadingNarrative] = useState(false);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     async function fetchNarrative() {
@@ -43,15 +49,15 @@ export default function EvolutionPage() {
       }
     }
 
-    if (isLoaded) {
+    if (isLoaded && mounted) {
       fetchNarrative();
     }
-  }, [isLoaded, profile]);
+  }, [isLoaded, mounted, profile]);
 
   if (!isLoaded) return null;
 
   const chartData = profile.history.assessments.map(a => ({
-    date: new Date(a.date!).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }),
+    date: a.date ? new Date(a.date).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) : '',
     dor: a.painLevel,
     rigidez: a.morningStiffness,
   }));
@@ -85,7 +91,9 @@ export default function EvolutionPage() {
               <div className="flex flex-col items-center text-center gap-4 py-4">
                 <AlertCircle className="w-8 h-8 opacity-50" />
                 <p className="text-xs opacity-80 font-medium">
-                  Realize check-ins periódicos para gerar sua análise evolutiva.
+                  {profile.history.assessments.length < 2 
+                    ? "Realize um novo check-in para gerar sua análise evolutiva."
+                    : "Carregando sua análise personalizada..."}
                 </p>
               </div>
             )}
@@ -99,18 +107,22 @@ export default function EvolutionPage() {
           </h3>
           <Card className="border-none shadow-sm bg-white/50 backdrop-blur-sm">
             <CardContent className="pt-8 h-72">
-              <ResponsiveContainer width="100%" height="100%">
-                <LineChart data={chartData}>
-                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />
-                  <XAxis dataKey="date" axisLine={false} tickLine={false} tick={{fontSize: 10, fontWeight: 700}} dy={10} />
-                  <YAxis axisLine={false} tickLine={false} tick={{fontSize: 10, fontWeight: 700}} domain={[0, 10]} dx={-10} />
-                  <Tooltip 
-                    contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)' }}
-                  />
-                  <Line type="monotone" dataKey="dor" stroke="hsl(var(--primary))" strokeWidth={4} dot={{ r: 5, strokeWidth: 2, fill: 'white' }} />
-                  <Line type="monotone" dataKey="rigidez" stroke="hsl(var(--accent))" strokeWidth={4} dot={{ r: 5, strokeWidth: 2, fill: 'white' }} />
-                </LineChart>
-              </ResponsiveContainer>
+              {mounted ? (
+                <ResponsiveContainer width="100%" height="100%">
+                  <LineChart data={chartData}>
+                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />
+                    <XAxis dataKey="date" axisLine={false} tickLine={false} tick={{fontSize: 10, fontWeight: 700}} dy={10} />
+                    <YAxis axisLine={false} tickLine={false} tick={{fontSize: 10, fontWeight: 700}} domain={[0, 10]} dx={-10} />
+                    <Tooltip 
+                      contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)' }}
+                    />
+                    <Line type="monotone" dataKey="dor" stroke="hsl(var(--primary))" strokeWidth={4} dot={{ r: 5, strokeWidth: 2, fill: 'white' }} />
+                    <Line type="monotone" dataKey="rigidez" stroke="hsl(var(--accent))" strokeWidth={4} dot={{ r: 5, strokeWidth: 2, fill: 'white' }} />
+                  </LineChart>
+                </ResponsiveContainer>
+              ) : (
+                <div className="h-full w-full bg-secondary/20 animate-pulse rounded-xl" />
+              )}
               <div className="flex justify-center gap-6 mt-6 text-[10px] font-black uppercase tracking-widest text-muted-foreground">
                 <div className="flex items-center gap-2">
                   <div className="w-2.5 h-2.5 bg-primary rounded-full"></div>
